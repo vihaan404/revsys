@@ -1,3 +1,4 @@
+// Package storage
 package storage
 
 import (
@@ -8,6 +9,9 @@ import (
 
 	"github.com/vihaan404/revsys/internal/core"
 )
+
+// Ensure JSONRepository implements core.Repository
+var _ core.Repository = (*JSONRepository)(nil)
 
 type JSONRepository struct {
 	FilePath string

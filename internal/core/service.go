@@ -3,16 +3,14 @@ package core
 import (
 	"time"
 
-	"github.com/vihaan404/revsys/internal/storage"
-
 	"github.com/google/uuid"
 )
 
 type RevSysService struct {
-	Repo storage.Repository
+	Repo Repository
 }
 
-func NewService(repo storage.Repository) *RevSysService {
+func NewService(repo Repository) *RevSysService {
 	return &RevSysService{Repo: repo}
 }
 
@@ -62,7 +60,7 @@ func (s *RevSysService) Digest(id string) error {
 	// Calculate next interval based on new sequence
 	days := 0
 	switch beyonder.Sequence {
-	case Seq9: // Should not happen if moving up, but safe fallback
+	case Seq9:
 		days = 1
 	case Seq8:
 		days = 3
@@ -78,13 +76,12 @@ func (s *RevSysService) Digest(id string) error {
 		days = 365
 		beyonder.Status = "Godhood"
 	default:
-		// For intermediate sequences 3, 2, 1 (not explicitly defined in prompt, defaulting to 90)
+		// For intermediate sequences 3, 2, 1
 		days = 90
 	}
 
 	beyonder.NextReview = time.Now().Add(time.Duration(days) * 24 * time.Hour)
 
-	// If it was sequence 0, we treat it differently or keep reviewing annually
 	if beyonder.Sequence == 0 {
 		beyonder.Status = "Godhood"
 	}

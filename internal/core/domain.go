@@ -1,3 +1,6 @@
+// Package core defines the domain entities and business logic for the
+// Lord of the Mysteries spaced repetition system. It handles the
+// progression of topics through the Beyonder sequences.
 package core
 
 import (
@@ -22,7 +25,16 @@ type Beyonder struct {
 	Tag        string    `json:"tag"`
 	Sequence   int       `json:"sequence"`
 	NextReview time.Time `json:"next_review"`
-	Status     string    `json:"status"` // "Active", "Digested", "Godhood"
+	Status     string    `json:"status"`
+}
+
+// Repository is defined HERE in core.
+// The storage layer will import core and implement this.
+type Repository interface {
+	Save(b Beyonder) error
+	LoadAll() ([]Beyonder, error)
+	Find(id string) (Beyonder, error)
+	Update(b Beyonder) error
 }
 
 // IsCorrupted checks if the Beyonder is overdue for a review
